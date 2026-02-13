@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,52 +6,96 @@
 
 @layer base {
   :root {
-    --background: 220 20% 4%;
-    --foreground: 210 20% 92%;
+    --background: 225 15% 96%;
+    --foreground: 222 20% 12%;
 
-    --card: 220 18% 8%;
-    --card-foreground: 210 20% 92%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 20% 12%;
 
-    --popover: 220 18% 8%;
-    --popover-foreground: 210 20% 92%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 20% 12%;
 
-    --primary: 175 80% 50%;
-    --primary-foreground: 220 20% 4%;
+    --primary: 250 85% 60%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 220 15% 14%;
-    --secondary-foreground: 210 20% 85%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 222 20% 20%;
 
-    --muted: 220 15% 12%;
-    --muted-foreground: 215 15% 55%;
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 46%;
 
-    --accent: 260 60% 60%;
-    --accent-foreground: 210 20% 95%;
+    --accent: 330 80% 60%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 15% 15%;
-    --input: 220 15% 15%;
-    --ring: 175 80% 50%;
-
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 250 85% 60%;
     --radius: 0.75rem;
 
-    --glass-bg: 220 18% 10%;
-    --glass-border: 220 15% 18%;
-    --glass-shadow: 175 80% 50%;
+    --glass-bg: 0 0% 100% / 0.6;
+    --glass-border: 0 0% 100% / 0.3;
+    --glass-shadow: 250 85% 60% / 0.08;
 
-    --gradient-primary: linear-gradient(135deg, hsl(175 80% 50%), hsl(200 80% 55%));
-    --gradient-accent: linear-gradient(135deg, hsl(260 60% 60%), hsl(300 60% 55%));
-    --gradient-hero: linear-gradient(135deg, hsl(175 80% 50% / 0.15), hsl(260 60% 60% / 0.1));
+    --gradient-start: 250 85% 60%;
+    --gradient-end: 330 80% 60%;
 
-    --sidebar-background: 220 18% 6%;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 225 25% 6%;
+    --foreground: 210 20% 92%;
+
+    --card: 225 20% 10%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 225 20% 10%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 250 85% 65%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 225 18% 16%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 225 18% 14%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 330 80% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 15% 16%;
+    --input: 225 15% 16%;
+    --ring: 250 85% 65%;
+
+    --glass-bg: 225 20% 10% / 0.6;
+    --glass-border: 225 15% 20% / 0.4;
+    --glass-shadow: 250 85% 65% / 0.1;
+
+    --gradient-start: 250 85% 65%;
+    --gradient-end: 330 80% 62%;
+
+    --sidebar-background: 225 25% 8%;
     --sidebar-foreground: 210 20% 85%;
-    --sidebar-primary: 175 80% 50%;
-    --sidebar-primary-foreground: 220 20% 4%;
-    --sidebar-accent: 220 15% 14%;
+    --sidebar-primary: 250 85% 65%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 225 18% 14%;
     --sidebar-accent-foreground: 210 20% 85%;
-    --sidebar-border: 220 15% 15%;
-    --sidebar-ring: 175 80% 50%;
+    --sidebar-border: 225 15% 16%;
+    --sidebar-ring: 250 85% 65%;
   }
 }
 
@@ -62,71 +106,131 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Poppins', sans-serif;
     overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Space Grotesk', sans-serif;
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 @layer components {
   .glass-card {
-    @apply relative rounded-xl border backdrop-blur-xl;
-    background: hsl(var(--glass-bg) / 0.6);
-    border-color: hsl(var(--glass-border) / 0.4);
-    box-shadow:
-      0 8px 32px hsl(var(--glass-shadow) / 0.08),
-      inset 0 1px 0 hsl(var(--glass-border) / 0.2);
+    @apply relative rounded-xl border backdrop-blur-xl transition-all duration-500;
+    background: hsl(var(--glass-bg));
+    border-color: hsl(var(--glass-border));
+    box-shadow: 0 8px 32px hsl(var(--glass-shadow));
   }
 
   .glass-card-hover {
-    @apply glass-card transition-all duration-500;
+    @apply glass-card;
   }
   .glass-card-hover:hover {
-    border-color: hsl(var(--primary) / 0.3);
-    box-shadow:
-      0 16px 48px hsl(var(--glass-shadow) / 0.15),
-      inset 0 1px 0 hsl(var(--glass-border) / 0.3);
-    transform: translateY(-4px);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px hsl(var(--glass-shadow)), 0 0 0 1px hsl(var(--primary) / 0.2);
   }
 
   .text-gradient {
-    background: var(--gradient-primary);
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
 
-  .text-gradient-accent {
-    background: var(--gradient-accent);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
   }
 
   .glow-line {
     @apply h-px w-full;
-    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.5), transparent);
+    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.4), transparent);
   }
 
   .section-padding {
-    @apply px-6 py-24 md:px-12 lg:px-24;
+    @apply px-6 py-20 md:px-12 lg:px-24 xl:py-28;
   }
 
-  .bg-grid {
-    background-image:
-      linear-gradient(hsl(var(--border) / 0.3) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(var(--border) / 0.3) 1px, transparent 1px);
-    background-size: 60px 60px;
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 4px 20px hsl(var(--primary) / 0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px hsl(var(--primary) / 0.4);
   }
 
-  .bg-radial-glow {
-    background: radial-gradient(ellipse 600px 400px at 50% 50%, hsl(var(--primary) / 0.06), transparent);
+  .btn-outline {
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm border-2 transition-all duration-300;
+    border-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+  }
+  .btn-outline:hover {
+    background: hsl(var(--primary) / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .tag-pill {
+    @apply px-3 py-1 text-xs rounded-full font-medium;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    border: 1px solid hsl(var(--primary) / 0.2);
+  }
+
+  .input-field {
+    @apply w-full rounded-xl px-4 py-3 text-sm transition-colors duration-300 border;
+    background: hsl(var(--muted));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+  .input-field::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+  }
+
+  .floating-shape {
+    @apply absolute rounded-full pointer-events-none;
+    background: linear-gradient(135deg, hsl(var(--gradient-start) / 0.06), hsl(var(--gradient-end) / 0.06));
+    filter: blur(40px);
+  }
+
+  .scroll-progress-bar {
+    @apply fixed top-0 left-0 h-1 z-[100];
+    background: linear-gradient(90deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    transform-origin: left;
+  }
+
+  .timeline-line {
+    @apply absolute w-0.5 h-full left-1/2 -translate-x-1/2;
+    background: linear-gradient(180deg, hsl(var(--primary) / 0.5), hsl(var(--primary) / 0.1));
+  }
+
+  .timeline-dot {
+    @apply w-4 h-4 rounded-full absolute left-1/2 -translate-x-1/2 z-10;
+    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    box-shadow: 0 0 12px hsl(var(--primary) / 0.4);
   }
 }
 
-html {
-  scroll-behavior: smooth;
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.animated-gradient-bg {
+  background: linear-gradient(
+    -45deg,
+    hsl(var(--gradient-start) / 0.12),
+    hsl(var(--gradient-end) / 0.08),
+    hsl(var(--primary) / 0.06),
+    hsl(var(--accent) / 0.1)
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 12s ease infinite;
 }
