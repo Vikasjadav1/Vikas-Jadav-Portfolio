@@ -1,55 +1,57 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
+import { ArrowDown, FolderOpen, FileDown } from "lucide-react";
 
 const HeroSection = () => {
-  const containerRef = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.3 });
-      tl.fromTo(".hero-tag", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" })
-        .fromTo(".hero-title", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" }, "-=0.3")
-        .fromTo(".hero-sub", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" }, "-=0.4")
-        .fromTo(".hero-cta", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, "-=0.3")
-        .fromTo(".hero-glow", { scale: 0.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 1.5, ease: "power2.out" }, 0);
-    }, containerRef);
+      const tl = gsap.timeline({ delay: 0.4 });
+      tl.fromTo(".hero-badge", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 })
+        .fromTo(".hero-name", { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, "-=0.3")
+        .fromTo(".hero-tagline", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, "-=0.4")
+        .fromTo(".hero-desc", { y: 25, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, "-=0.3")
+        .fromTo(".hero-btns", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, "-=0.2");
+    }, ref);
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={containerRef} className="relative min-h-screen flex items-center justify-center section-padding bg-grid overflow-hidden">
-      <div className="hero-glow absolute inset-0 bg-radial-glow pointer-events-none" />
+    <section id="home" ref={ref} className="relative min-h-screen flex items-center justify-center section-padding animated-gradient-bg overflow-hidden">
+      <div className="floating-shape w-72 h-72 -top-20 -left-20" />
+      <div className="floating-shape w-96 h-96 -bottom-32 -right-32" />
+      <div className="floating-shape w-52 h-52 top-1/3 right-1/4" />
+
       <div className="relative z-10 max-w-4xl mx-auto text-center">
-        <span className="hero-tag inline-block px-4 py-1.5 rounded-full text-xs font-medium tracking-wider uppercase border border-primary/30 text-primary mb-6">
-          Full-Stack Developer
+        <span className="hero-badge inline-block px-5 py-2 rounded-full text-xs font-semibold tracking-wider uppercase tag-pill mb-6">
+          Welcome to my Portfolio
         </span>
-        <h1 className="hero-title font-heading text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight mb-6">
-          Crafting Digital
-          <br />
-          <span className="text-gradient">Experiences</span>
+        <h1 className="hero-name text-5xl md:text-7xl lg:text-8xl font-extrabold leading-tight tracking-tight mb-4">
+          Hi, I'm{" "}
+          <span className="text-gradient">Vikas Jadav</span>
         </h1>
-        <p className="hero-sub text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
-          I build elegant, performant web applications with modern technologies. 
-          Focused on clean architecture and exceptional user experiences.
+        <p className="hero-tagline text-lg md:text-2xl font-medium text-primary mb-4">
+          Frontend Developer | MERN Stack Learner
         </p>
-        <div className="hero-cta flex items-center justify-center gap-4">
-          <a
-            href="#projects"
-            className="px-8 py-3.5 rounded-lg font-semibold bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
-          >
+        <p className="hero-desc text-base md:text-lg text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed">
+          A passionate B.Tech student building modern web applications with clean code, 
+          beautiful interfaces, and a relentless drive to learn and grow.
+        </p>
+        <div className="hero-btns flex flex-wrap items-center justify-center gap-4">
+          <a href="#projects" className="btn-primary">
+            <FolderOpen className="w-4 h-4" />
             View Projects
           </a>
-          <a
-            href="#contact"
-            className="px-8 py-3.5 rounded-lg font-semibold border border-border text-foreground hover:border-primary/50 hover:text-primary transition-colors duration-300"
-          >
-            Get in Touch
+          <a href="#resume" className="btn-outline">
+            <FileDown className="w-4 h-4" />
+            Download Resume
           </a>
         </div>
       </div>
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground">
-        <span className="text-xs tracking-widest uppercase">Scroll</span>
-        <div className="w-px h-10 bg-gradient-to-b from-primary/50 to-transparent" />
+
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-muted-foreground animate-bounce">
+        <ArrowDown className="w-5 h-5" />
       </div>
     </section>
   );
