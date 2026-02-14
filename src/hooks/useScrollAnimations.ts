@@ -18,42 +18,42 @@ export const useScrollAnimations = () => {
       },
     });
 
-    // Alternating slide-in sections
+    // Alternating slide-in sections with fade + scale
     const sections = gsap.utils.toArray<HTMLElement>(".scroll-section");
     sections.forEach((section, i) => {
-      const fromX = i % 2 === 0 ? -100 : 100;
+      const fromX = i % 2 === 0 ? -60 : 60;
       gsap.fromTo(
         section,
-        { x: fromX, opacity: 0 },
+        { x: fromX, opacity: 0, scale: 0.98 },
         {
           x: 0,
           opacity: 1,
-          duration: 1,
-          ease: "power3.out",
+          scale: 1,
+          duration: 1.2,
+          ease: "power2.out",
           scrollTrigger: {
             trigger: section,
             start: "top 85%",
-            end: "top 50%",
+            end: "top 40%",
             toggleActions: "play none none reverse",
           },
         }
       );
     });
 
-    // Stagger cards
+    // Stagger cards with subtle motion
     const cardGroups = gsap.utils.toArray<HTMLElement>(".stagger-container");
     cardGroups.forEach((container) => {
       const cards = container.querySelectorAll(".stagger-card");
       gsap.fromTo(
         cards,
-        { y: 50, opacity: 0, scale: 0.96 },
+        { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          scale: 1,
-          duration: 0.7,
+          duration: 0.8,
           ease: "power2.out",
-          stagger: 0.12,
+          stagger: 0.1,
           scrollTrigger: {
             trigger: container,
             start: "top 82%",
@@ -68,11 +68,11 @@ export const useScrollAnimations = () => {
     fadeEls.forEach((el) => {
       gsap.fromTo(
         el,
-        { y: 35, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
+          duration: 0.9,
           ease: "power2.out",
           scrollTrigger: {
             trigger: el,
@@ -86,14 +86,14 @@ export const useScrollAnimations = () => {
     // Timeline items
     const timelineItems = gsap.utils.toArray<HTMLElement>(".timeline-item");
     timelineItems.forEach((item, i) => {
-      const fromX = i % 2 === 0 ? -60 : 60;
+      const fromX = i % 2 === 0 ? -40 : 40;
       gsap.fromTo(
         item,
         { x: fromX, opacity: 0 },
         {
           x: 0,
           opacity: 1,
-          duration: 0.8,
+          duration: 0.9,
           ease: "power2.out",
           scrollTrigger: {
             trigger: item,
@@ -108,7 +108,7 @@ export const useScrollAnimations = () => {
     const shapes = gsap.utils.toArray<HTMLElement>(".floating-shape");
     shapes.forEach((shape) => {
       gsap.to(shape, {
-        y: -80,
+        y: -50,
         ease: "none",
         scrollTrigger: {
           trigger: shape.parentElement,
