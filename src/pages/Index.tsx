@@ -42,7 +42,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background transition-colors duration-500">
-      {/* Scroll progress */}
       <div className="scroll-progress-bar" style={{ transform: "scaleX(0)" }} />
 
       <Navbar dark={dark} toggleTheme={toggle} activeSection={activeSection} />

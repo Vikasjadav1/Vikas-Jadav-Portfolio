@@ -38,37 +38,36 @@ const ContactSection = () => {
 
   return (
     <section id="contact" className="scroll-section section-padding relative overflow-hidden">
-      <div className="floating-shape w-80 h-80 top-10 -left-20" />
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-14">
-          <span className="fade-up text-sm font-semibold text-primary tracking-wider uppercase">Contact</span>
-          <h2 className="fade-up text-4xl md:text-5xl font-bold mt-3">
-            Let's <span className="text-gradient">Connect</span>
+      <div className="max-w-3xl mx-auto">
+        <div className="mb-16">
+          <p className="fade-up text-[13px] tracking-[0.2em] uppercase text-muted-foreground mb-3">Contact</p>
+          <h2 className="fade-up font-display text-4xl md:text-5xl font-semibold tracking-tight">
+            Get in touch
           </h2>
         </div>
 
-        <div className="stagger-container grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div className="stagger-container grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
           <div className="stagger-card glass-card-hover p-5 flex items-center gap-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-primary flex items-center justify-center flex-shrink-0">
-              <Mail className="w-5 h-5 text-primary-foreground" />
+            <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+              <Mail className="w-4 h-4 text-foreground" />
             </div>
             <div>
-              <div className="text-xs text-muted-foreground">Email</div>
-              <div className="text-sm font-medium">vikas@example.com</div>
+              <div className="text-[11px] text-muted-foreground uppercase tracking-wider">Email</div>
+              <div className="text-sm">vikas@example.com</div>
             </div>
           </div>
           <div className="stagger-card glass-card-hover p-5 flex items-center gap-4">
-            <div className="w-11 h-11 rounded-xl bg-gradient-primary flex items-center justify-center flex-shrink-0">
-              <MapPin className="w-5 h-5 text-primary-foreground" />
+            <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+              <MapPin className="w-4 h-4 text-foreground" />
             </div>
             <div>
-              <div className="text-xs text-muted-foreground">Location</div>
-              <div className="text-sm font-medium">Ujjain, India</div>
+              <div className="text-[11px] text-muted-foreground uppercase tracking-wider">Location</div>
+              <div className="text-sm">Ujjain, India</div>
             </div>
           </div>
-          <div className="stagger-card glass-card-hover p-5 flex items-center justify-center gap-4">
+          <div className="stagger-card glass-card-hover p-5 flex items-center justify-center gap-3">
             {socials.map((s) => (
-              <a key={s.label} href={s.href} className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center hover:bg-primary/10 hover:text-primary transition-colors" aria-label={s.label}>
+              <a key={s.label} href={s.href} className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center hover:bg-foreground hover:text-background transition-colors duration-300" aria-label={s.label}>
                 <s.icon className="w-4 h-4" />
               </a>
             ))}
@@ -77,11 +76,11 @@ const ContactSection = () => {
 
         <div className="fade-up glass-card p-8">
           {sent && (
-            <div className="mb-6 p-4 rounded-xl bg-primary/10 text-primary text-sm font-medium text-center">
-              Message sent successfully! I'll get back to you soon.
+            <div className="mb-6 p-4 rounded-lg bg-muted text-foreground text-sm text-center">
+              Message sent successfully!
             </div>
           )}
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="col-span-1">
               <input
                 type="text"
@@ -90,7 +89,7 @@ const ContactSection = () => {
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 className="input-field"
               />
-              {errors.name && <p className="text-xs text-accent mt-1">{errors.name}</p>}
+              {errors.name && <p className="text-xs text-destructive mt-1">{errors.name}</p>}
             </div>
             <div className="col-span-1">
               <input
@@ -100,7 +99,7 @@ const ContactSection = () => {
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 className="input-field"
               />
-              {errors.email && <p className="text-xs text-accent mt-1">{errors.email}</p>}
+              {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
             </div>
             <div className="col-span-full">
               <textarea
@@ -110,7 +109,7 @@ const ContactSection = () => {
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 className="input-field resize-none"
               />
-              {errors.message && <p className="text-xs text-accent mt-1">{errors.message}</p>}
+              {errors.message && <p className="text-xs text-destructive mt-1">{errors.message}</p>}
             </div>
             <button type="submit" className="col-span-full btn-primary justify-center">
               <Send className="w-4 h-4" />

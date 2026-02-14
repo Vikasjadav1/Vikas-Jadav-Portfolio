@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,96 +6,90 @@
 
 @layer base {
   :root {
-    --background: 225 15% 96%;
-    --foreground: 222 20% 12%;
+    --background: 0 0% 98%;
+    --foreground: 0 0% 8%;
 
     --card: 0 0% 100%;
-    --card-foreground: 222 20% 12%;
+    --card-foreground: 0 0% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222 20% 12%;
+    --popover-foreground: 0 0% 8%;
 
-    --primary: 250 85% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 0 0% 8%;
+    --primary-foreground: 0 0% 98%;
 
-    --secondary: 220 14% 92%;
-    --secondary-foreground: 222 20% 20%;
+    --secondary: 0 0% 94%;
+    --secondary-foreground: 0 0% 20%;
 
-    --muted: 220 14% 92%;
-    --muted-foreground: 220 10% 46%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 45%;
 
-    --accent: 330 80% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 90%;
+    --accent-foreground: 0 0% 8%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 88%;
-    --input: 220 13% 88%;
-    --ring: 250 85% 60%;
-    --radius: 0.75rem;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 0 0% 8%;
+    --radius: 0.5rem;
 
-    --glass-bg: 0 0% 100% / 0.6;
-    --glass-border: 0 0% 100% / 0.3;
-    --glass-shadow: 250 85% 60% / 0.08;
-
-    --gradient-start: 250 85% 60%;
-    --gradient-end: 330 80% 60%;
+    --glass-bg: 0 0% 100% / 0.7;
+    --glass-border: 0 0% 90% / 0.6;
+    --glass-shadow: 0 0% 0% / 0.04;
 
     --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-foreground: 0 0% 20%;
+    --sidebar-primary: 0 0% 8%;
     --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --sidebar-accent: 0 0% 94%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 0 0% 90%;
+    --sidebar-ring: 0 0% 8%;
   }
 
   .dark {
-    --background: 225 25% 6%;
-    --foreground: 210 20% 92%;
+    --background: 0 0% 4%;
+    --foreground: 0 0% 92%;
 
-    --card: 225 20% 10%;
-    --card-foreground: 210 20% 92%;
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 92%;
 
-    --popover: 225 20% 10%;
-    --popover-foreground: 210 20% 92%;
+    --popover: 0 0% 7%;
+    --popover-foreground: 0 0% 92%;
 
-    --primary: 250 85% 65%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 0 0% 92%;
+    --primary-foreground: 0 0% 4%;
 
-    --secondary: 225 18% 16%;
-    --secondary-foreground: 210 20% 85%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 80%;
 
-    --muted: 225 18% 14%;
-    --muted-foreground: 215 15% 55%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 55%;
 
-    --accent: 330 80% 62%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 92%;
 
     --destructive: 0 62% 30%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 225 15% 16%;
-    --input: 225 15% 16%;
-    --ring: 250 85% 65%;
+    --border: 0 0% 14%;
+    --input: 0 0% 14%;
+    --ring: 0 0% 92%;
 
-    --glass-bg: 225 20% 10% / 0.6;
-    --glass-border: 225 15% 20% / 0.4;
-    --glass-shadow: 250 85% 65% / 0.1;
+    --glass-bg: 0 0% 7% / 0.7;
+    --glass-border: 0 0% 16% / 0.6;
+    --glass-shadow: 0 0% 0% / 0.2;
 
-    --gradient-start: 250 85% 65%;
-    --gradient-end: 330 80% 62%;
-
-    --sidebar-background: 225 25% 8%;
-    --sidebar-foreground: 210 20% 85%;
-    --sidebar-primary: 250 85% 65%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 225 18% 14%;
-    --sidebar-accent-foreground: 210 20% 85%;
-    --sidebar-border: 225 15% 16%;
-    --sidebar-ring: 250 85% 65%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 80%;
+    --sidebar-primary: 0 0% 92%;
+    --sidebar-primary-foreground: 0 0% 4%;
+    --sidebar-accent: 0 0% 12%;
+    --sidebar-accent-foreground: 0 0% 80%;
+    --sidebar-border: 0 0% 14%;
+    --sidebar-ring: 0 0% 92%;
   }
 }
 
@@ -106,8 +100,10 @@
 
   body {
     @apply bg-background text-foreground;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   html {
@@ -116,72 +112,58 @@
 }
 
 @layer components {
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
   .glass-card {
-    @apply relative rounded-xl border backdrop-blur-xl transition-all duration-500;
+    @apply relative rounded-lg border backdrop-blur-md transition-all duration-500;
     background: hsl(var(--glass-bg));
     border-color: hsl(var(--glass-border));
-    box-shadow: 0 8px 32px hsl(var(--glass-shadow));
+    box-shadow: 0 1px 3px hsl(var(--glass-shadow));
   }
 
   .glass-card-hover {
     @apply glass-card;
   }
   .glass-card-hover:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 50px hsl(var(--glass-shadow)), 0 0 0 1px hsl(var(--primary) / 0.2);
-  }
-
-  .text-gradient {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .bg-gradient-primary {
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-  }
-
-  .glow-line {
-    @apply h-px w-full;
-    background: linear-gradient(90deg, transparent, hsl(var(--primary) / 0.4), transparent);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px hsl(var(--glass-shadow));
   }
 
   .section-padding {
-    @apply px-6 py-20 md:px-12 lg:px-24 xl:py-28;
+    @apply px-6 py-24 md:px-12 lg:px-24 xl:py-32;
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm transition-all duration-300;
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm transition-all duration-300;
+    background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
-    box-shadow: 0 4px 20px hsl(var(--primary) / 0.3);
   }
   .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px hsl(var(--primary) / 0.4);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px hsl(var(--primary) / 0.15);
   }
 
   .btn-outline {
-    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm border-2 transition-all duration-300;
-    border-color: hsl(var(--primary));
-    color: hsl(var(--primary));
+    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm border transition-all duration-300;
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
   }
   .btn-outline:hover {
-    background: hsl(var(--primary) / 0.1);
-    transform: translateY(-2px);
+    background: hsl(var(--muted));
+    transform: translateY(-1px);
   }
 
   .tag-pill {
     @apply px-3 py-1 text-xs rounded-full font-medium;
-    background: hsl(var(--primary) / 0.1);
-    color: hsl(var(--primary));
-    border: 1px solid hsl(var(--primary) / 0.2);
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
   }
 
   .input-field {
-    @apply w-full rounded-xl px-4 py-3 text-sm transition-colors duration-300 border;
-    background: hsl(var(--muted));
+    @apply w-full rounded-lg px-4 py-3 text-sm transition-all duration-300 border;
+    background: hsl(var(--card));
     border-color: hsl(var(--border));
     color: hsl(var(--foreground));
   }
@@ -190,47 +172,35 @@
   }
   .input-field:focus {
     outline: none;
-    border-color: hsl(var(--primary));
-    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.1);
+    border-color: hsl(var(--foreground));
+    box-shadow: 0 0 0 2px hsl(var(--foreground) / 0.06);
   }
 
   .floating-shape {
     @apply absolute rounded-full pointer-events-none;
-    background: linear-gradient(135deg, hsl(var(--gradient-start) / 0.06), hsl(var(--gradient-end) / 0.06));
-    filter: blur(40px);
+    background: hsl(var(--muted) / 0.5);
+    filter: blur(60px);
   }
 
   .scroll-progress-bar {
-    @apply fixed top-0 left-0 h-1 z-[100];
-    background: linear-gradient(90deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
+    @apply fixed top-0 left-0 h-[2px] z-[100];
+    background: hsl(var(--foreground));
     transform-origin: left;
   }
 
+  .glow-line {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
+  }
+
   .timeline-line {
-    @apply absolute w-0.5 h-full left-1/2 -translate-x-1/2;
-    background: linear-gradient(180deg, hsl(var(--primary) / 0.5), hsl(var(--primary) / 0.1));
+    @apply absolute w-px h-full left-1/2 -translate-x-1/2;
+    background: hsl(var(--border));
   }
 
   .timeline-dot {
-    @apply w-4 h-4 rounded-full absolute left-1/2 -translate-x-1/2 z-10;
-    background: linear-gradient(135deg, hsl(var(--gradient-start)), hsl(var(--gradient-end)));
-    box-shadow: 0 0 12px hsl(var(--primary) / 0.4);
+    @apply w-3 h-3 rounded-full absolute left-1/2 -translate-x-1/2 z-10 border-2;
+    background: hsl(var(--background));
+    border-color: hsl(var(--foreground));
   }
-}
-
-@keyframes gradient-shift {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-
-.animated-gradient-bg {
-  background: linear-gradient(
-    -45deg,
-    hsl(var(--gradient-start) / 0.12),
-    hsl(var(--gradient-end) / 0.08),
-    hsl(var(--primary) / 0.06),
-    hsl(var(--accent) / 0.1)
-  );
-  background-size: 400% 400%;
-  animation: gradient-shift 12s ease infinite;
 }

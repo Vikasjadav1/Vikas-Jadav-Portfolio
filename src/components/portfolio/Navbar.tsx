@@ -14,21 +14,20 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-border/40 bg-background/80">
-      <div className="max-w-7xl mx-auto flex items-center justify-between px-6 py-3">
-        <a href="#home" className="text-xl font-bold text-gradient">
+    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-border/50 bg-background/80">
+      <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+        <a href="#home" className="text-lg font-display font-semibold tracking-tight text-foreground">
           Vikas Jadav
         </a>
 
-        {/* Desktop */}
-        <div className="hidden lg:flex items-center gap-6">
+        <div className="hidden lg:flex items-center gap-8">
           {navItems.map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
-              className={`text-sm font-medium transition-colors duration-300 ${
+              className={`text-[13px] tracking-wide transition-colors duration-300 ${
                 activeSection === item.toLowerCase()
-                  ? "text-primary"
+                  ? "text-foreground font-medium"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -38,7 +37,6 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
           <ThemeToggle dark={dark} toggle={toggleTheme} />
         </div>
 
-        {/* Mobile */}
         <div className="flex lg:hidden items-center gap-3">
           <ThemeToggle dark={dark} toggle={toggleTheme} />
           <button onClick={() => setOpen(!open)} className="p-2 text-foreground">
@@ -47,17 +45,16 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
         </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden border-t border-border/40 bg-background/95 backdrop-blur-xl">
-          <div className="flex flex-col px-6 py-4 gap-3">
+        <div className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md">
+          <div className="flex flex-col px-6 py-4 gap-1">
             {navItems.map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
                 onClick={() => setOpen(false)}
-                className={`text-sm font-medium py-2 transition-colors ${
-                  activeSection === item.toLowerCase() ? "text-primary" : "text-muted-foreground"
+                className={`text-sm py-2.5 transition-colors ${
+                  activeSection === item.toLowerCase() ? "text-foreground font-medium" : "text-muted-foreground"
                 }`}
               >
                 {item}
