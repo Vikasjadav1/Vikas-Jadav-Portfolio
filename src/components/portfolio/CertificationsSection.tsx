@@ -5,6 +5,8 @@ import chatgptPdf from "@/assets/certs/chatgpt.pdf";
 import skillsbuildPdf from "@/assets/certs/skillsbuild.pdf";
 import lorPdf from "@/assets/certs/lor.pdf";
 import offerLetterPdf from "@/assets/certs/offer_letter.pdf";
+import chatgpt2Pdf from "@/assets/certs/chatgpt_2.pdf";
+import skillsbuild2Pdf from "@/assets/certs/skillsbuild_2.pdf";
 
 const certifications = [
   { title: "AI Foundation", org: "Oracle", image: aiFoundationImg, link: null },
@@ -14,6 +16,8 @@ const certifications = [
   { title: "Web Development Fundamentals", org: "IBM SkillsBuild", image: null, link: skillsbuildPdf },
   { title: "Microsoft Azure Certification", org: "Microsoft", image: null, link: offerLetterPdf },
   { title: "Campus Ambassador — LOR", org: "EDC IIT Delhi", image: null, link: lorPdf },
+  { title: "ChatGPT Advanced", org: "Udemy", image: null, link: chatgpt2Pdf },
+  { title: "SkillsBuild Completion", org: "IBM SkillsBuild", image: null, link: skillsbuild2Pdf },
 ];
 
 const CertificationsSection = () => {
