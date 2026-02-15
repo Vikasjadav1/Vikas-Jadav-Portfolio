@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ArrowDown, ArrowRight, FileDown } from "lucide-react";
-import profileImg from "@/assets/profile.png";
+import profileLight from "@/assets/profile-light.png";
+import profileDark from "@/assets/profile-dark.png";
 
 const HeroSection = () => {
   const ref = useRef<HTMLDivElement>(null);
@@ -9,12 +10,13 @@ const HeroSection = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({ delay: 0.3 });
-      tl.fromTo(".hero-label", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 })
-        .fromTo(".hero-name", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "-=0.3")
+      tl.fromTo(".hero-photo", { scale: 0.85, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 1, ease: "power3.out" })
+        .fromTo(".hero-label", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, "-=0.5")
+        .fromTo(".hero-name", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 1, ease: "power3.out" }, "-=0.4")
         .fromTo(".hero-tagline", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7 }, "-=0.4")
         .fromTo(".hero-desc", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6 }, "-=0.3")
         .fromTo(".hero-btns", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, "-=0.2")
-        .fromTo(".hero-photo", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.8, ease: "power2.out" }, "-=0.6");
+        .fromTo(".hero-status", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.5 }, "-=0.3");
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -24,7 +26,7 @@ const HeroSection = () => {
       <div className="floating-shape w-96 h-96 -top-32 -right-32" />
       <div className="floating-shape w-64 h-64 bottom-20 -left-20" />
 
-      <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16">
+      <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 md:gap-20">
         {/* Text */}
         <div className="flex-1 text-center md:text-left">
           <p className="hero-label text-[13px] tracking-[0.2em] uppercase text-muted-foreground mb-8">
@@ -36,10 +38,20 @@ const HeroSection = () => {
           <p className="hero-tagline text-lg md:text-xl text-muted-foreground font-light mb-4">
             Frontend Developer · MERN Stack Learner
           </p>
-          <p className="hero-desc text-base text-muted-foreground/80 max-w-xl leading-relaxed mb-12">
+          <p className="hero-desc text-base text-muted-foreground/80 max-w-xl leading-relaxed mb-10">
             A passionate B.Tech student building modern web applications with clean code,
             beautiful interfaces, and a relentless drive to learn and grow.
           </p>
+
+          {/* Status indicator */}
+          <div className="hero-status flex items-center gap-2 mb-10 justify-center md:justify-start">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+            </span>
+            <span className="text-xs text-muted-foreground tracking-wide">Available for opportunities</span>
+          </div>
+
           <div className="hero-btns flex flex-wrap items-center gap-4 justify-center md:justify-start">
             <a href="#projects" className="btn-primary">
               View Projects
@@ -54,12 +66,24 @@ const HeroSection = () => {
 
         {/* Photo */}
         <div className="hero-photo flex-shrink-0">
-          <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden border-2 border-border/60 shadow-lg">
-            <img
-              src={profileImg}
-              alt="Vikas Jadav"
-              className="w-full h-full object-cover object-top"
-            />
+          <div className="relative group">
+            {/* Decorative ring */}
+            <div className="absolute -inset-2 rounded-full border border-border/40 group-hover:border-border/70 transition-colors duration-700" />
+            <div className="absolute -inset-4 rounded-full border border-border/20 group-hover:border-border/40 transition-colors duration-700" />
+            <div className="relative w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-border/50 shadow-2xl">
+              {/* Light mode image */}
+              <img
+                src={profileLight}
+                alt="Vikas Jadav"
+                className="w-full h-full object-cover object-top dark:hidden"
+              />
+              {/* Dark mode image */}
+              <img
+                src={profileDark}
+                alt="Vikas Jadav"
+                className="w-full h-full object-cover object-top hidden dark:block"
+              />
+            </div>
           </div>
         </div>
       </div>
