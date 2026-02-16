@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/hooks/useTheme";
 
-const navItems = ["Home", "About", "Skills", "Projects", "Resume", "Experience", "Certifications", "Contact"];
+const navItems = ["Home", "About", "Skills", "Projects", "Resume", "Experience", "Certifications", "GitHub", "Contact"];
 
 interface NavbarProps {
   dark: boolean;
