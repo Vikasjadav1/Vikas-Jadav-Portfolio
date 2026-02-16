@@ -2,22 +2,24 @@ import { Briefcase } from "lucide-react";
 
 const experiences = [
   {
-    title: "Frontend Development Intern",
-    company: "IBM Edunet Foundation",
-    duration: "6 Weeks Internship",
-    description: "Worked on frontend development projects, building responsive UIs and learning industry best practices.",
+    title: "Front-End Developer",
+    company: "Edunate Foundation — IBM, Virtual",
+    duration: "Aug 2025 — Sep 2025",
+    points: [
+      "Delivered key UI features in Agile sprints, reducing development cycle time by 20%.",
+      "Secured routes with React Router + Context API, improving access control by 25%.",
+      "Implemented conditional rendering, enhancing UX and security for 100% of sessions.",
+    ],
   },
   {
-    title: "Cloud Computing Intern",
-    company: "Microsoft Azure — Microsoft",
-    duration: "1 Month Internship",
-    description: "Gained hands-on experience with Microsoft Azure cloud services, deployments, and cloud architecture.",
-  },
-  {
-    title: "Campus Ambassador",
-    company: "EDC IIT Delhi",
-    duration: "6 Weeks Program",
-    description: "Represented EDC IIT Delhi on campus, organized tech events, and fostered entrepreneurial spirit among peers.",
+    title: "Campus Ambassador — EDC",
+    company: "IIT Delhi, Virtual",
+    duration: "Dec 2025 — Feb 2026",
+    points: [
+      "Represented IIT Delhi's EDC initiatives and promoted programs among college students.",
+      "Guided and engaged 100+ students, handling queries and registrations.",
+      "Strengthened leadership, communication, and community engagement skills.",
+    ],
   },
 ];
 
@@ -52,7 +54,14 @@ const ExperienceSection = () => {
                       </div>
                     </div>
                     <span className="tag-pill text-[10px] mb-3 inline-block">{exp.duration}</span>
-                    <p className="text-muted-foreground text-sm leading-relaxed">{exp.description}</p>
+                    <ul className="space-y-1.5 mt-2">
+                      {exp.points.map((point, j) => (
+                        <li key={j} className="text-muted-foreground text-sm leading-relaxed flex gap-2">
+                          <span className="text-foreground/40 mt-1.5 flex-shrink-0">•</span>
+                          {point}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 </div>
               </div>

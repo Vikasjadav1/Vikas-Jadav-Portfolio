@@ -9,8 +9,8 @@ const contactSchema = z.object({
 });
 
 const socials = [
-  { icon: Linkedin, label: "LinkedIn", href: "#" },
-  { icon: Github, label: "GitHub", href: "#" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/Vikas-Jadav" },
+  { icon: Github, label: "GitHub", href: "https://github.com/Vikasjadav1" },
   { icon: Instagram, label: "Instagram", href: "#" },
 ];
 
@@ -53,7 +53,7 @@ const ContactSection = () => {
             </div>
             <div>
               <div className="text-[11px] text-muted-foreground uppercase tracking-wider">Email</div>
-              <div className="text-sm">vikas@example.com</div>
+              <div className="text-sm">vikassen472@gmail.com</div>
             </div>
           </div>
           <div className="stagger-card glass-card-hover p-5 flex items-center gap-4">
