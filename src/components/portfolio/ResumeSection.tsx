@@ -1,6 +1,8 @@
 import { Eye, FileDown } from "lucide-react";
 
 const ResumeSection = () => {
+  const resumePath = "/resume/Vikas-Jadav-Resume.pdf";
+
   return (
     <section id="resume" className="scroll-section section-padding relative overflow-hidden">
       <div className="max-w-3xl mx-auto">
@@ -16,15 +18,19 @@ const ResumeSection = () => {
             View or download my resume to learn more about my experience, skills, and education.
           </p>
           <div className="flex flex-wrap items-center gap-4 mb-8">
-            <a href="#" target="_blank" rel="noopener noreferrer" className="btn-primary">
+            <a href={resumePath} target="_blank" rel="noopener noreferrer" className="btn-primary">
               <Eye className="w-4 h-4" /> View Resume
             </a>
-            <a href="#" download className="btn-outline">
+            <a href={resumePath} download="Vikas-Jadav-Resume.pdf" className="btn-outline">
               <FileDown className="w-4 h-4" /> Download PDF
             </a>
           </div>
-          <div className="w-full aspect-[8.5/11] rounded-lg bg-muted flex items-center justify-center border border-border">
-            <span className="text-muted-foreground text-xs tracking-wide">Resume PDF Preview</span>
+          <div className="w-full aspect-[8.5/11] rounded-lg overflow-hidden border border-border">
+            <iframe
+              src={resumePath}
+              title="Vikas Jadav Resume"
+              className="w-full h-full"
+            />
           </div>
         </div>
       </div>

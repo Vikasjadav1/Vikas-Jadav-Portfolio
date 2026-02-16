@@ -2,24 +2,28 @@ import { ExternalLink, Github } from "lucide-react";
 
 const projects = [
   {
+    title: "Medical Assistant",
+    description: "AI-powered chatbot using Gemini API and ML algorithms to answer medical queries with 90% user satisfaction. Reduced symptom triage time by 30% with automated health guidance.",
+    tags: ["Gemini API", "Machine Learning", "React"],
+    github: "https://github.com/Vikasjadav1",
+  },
+  {
+    title: "CareerHive",
+    description: "Career guidance web app offering real-time internship and job listings, along with career guidance and an AI chat assistant. Built with a responsive UI for better user experience.",
+    tags: ["React", "Tailwind CSS", "AI Assistant"],
+    github: "https://github.com/Vikasjadav1",
+  },
+  {
     title: "AI Code Reviewer",
     description: "AI-powered app that analyzes source code and gives improvement suggestions using intelligent code review.",
     tags: ["JavaScript", "Node.js", "AI API"],
+    github: "https://github.com/Vikasjadav1",
   },
   {
     title: "Live Chat App",
     description: "Real-time chat application with authentication, message storage, and instant messaging via WebSocket.",
     tags: ["Node.js", "Express", "MongoDB", "Socket.io"],
-  },
-  {
-    title: "Uber Clone",
-    description: "Ride booking UI inspired by Uber with clean design, responsive layouts, and interactive components.",
-    tags: ["HTML", "CSS", "JavaScript"],
-  },
-  {
-    title: "CareerHive",
-    description: "Platform for discovering latest jobs and internships with search, filters, and a modern user interface.",
-    tags: ["MERN Stack"],
+    github: "https://github.com/Vikasjadav1",
   },
 ];
 
@@ -51,10 +55,7 @@ const ProjectsSection = () => {
                 ))}
               </div>
               <div className="flex items-center gap-3">
-                <a href="#" className="btn-primary text-xs !px-4 !py-2">
-                  <ExternalLink className="w-3.5 h-3.5" /> Demo
-                </a>
-                <a href="#" className="btn-outline text-xs !px-4 !py-2">
+                <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline text-xs !px-4 !py-2">
                   <Github className="w-3.5 h-3.5" /> Source
                 </a>
               </div>

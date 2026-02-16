@@ -36,11 +36,11 @@ const HeroSection = () => {
             Vikas Jadav
           </h1>
           <p className="hero-tagline text-lg md:text-xl text-muted-foreground font-light mb-4">
-            Frontend Developer · MERN Stack Learner
+            Software Engineer · Full-Stack Web Developer
           </p>
           <p className="hero-desc text-base text-muted-foreground/80 max-w-xl leading-relaxed mb-10">
-            A passionate B.Tech student building modern web applications with clean code,
-            beautiful interfaces, and a relentless drive to learn and grow.
+            Computer Science student skilled in web development, cloud computing, and collaborative
+            problem-solving. Google Cloud Arcade Facilitator with experience mentoring 500+ students.
           </p>
 
           {/* Status indicator */}
