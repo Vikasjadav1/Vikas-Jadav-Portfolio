@@ -1,7 +1,7 @@
 import { Github, GitCommit, Star, GitFork, ExternalLink } from "lucide-react";
 
 // 🔧 UPDATE THIS with your actual GitHub username
-const GITHUB_USERNAME = "vikas-jadav";
+const GITHUB_USERNAME = "Vikasjadav1";
 
 const GitHubSection = () => {
   return (
