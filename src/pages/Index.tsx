@@ -10,9 +10,10 @@ import ResumeSection from "@/components/portfolio/ResumeSection";
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import CertificationsSection from "@/components/portfolio/CertificationsSection";
 import ContactSection from "@/components/portfolio/ContactSection";
+import GitHubSection from "@/components/portfolio/GitHubSection";
 import Footer from "@/components/portfolio/Footer";
 
-const sectionIds = ["home", "about", "skills", "projects", "resume", "experience", "certifications", "contact"];
+const sectionIds = ["home", "about", "skills", "projects", "resume", "experience", "certifications", "github", "contact"];
 
 const Index = () => {
   const { dark, toggle } = useTheme();
@@ -58,6 +59,8 @@ const Index = () => {
       <ExperienceSection />
       <div className="glow-line" />
       <CertificationsSection />
+      <div className="glow-line" />
+      <GitHubSection />
       <div className="glow-line" />
       <ContactSection />
       <Footer />
