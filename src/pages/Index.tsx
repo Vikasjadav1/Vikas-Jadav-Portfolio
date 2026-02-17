@@ -6,14 +6,14 @@ import HeroSection from "@/components/portfolio/HeroSection";
 import AboutSection from "@/components/portfolio/AboutSection";
 import SkillsSection from "@/components/portfolio/SkillsSection";
 import ProjectsSection from "@/components/portfolio/ProjectsSection";
-import ResumeSection from "@/components/portfolio/ResumeSection";
+
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import CertificationsSection from "@/components/portfolio/CertificationsSection";
 import ContactSection from "@/components/portfolio/ContactSection";
 import GitHubSection from "@/components/portfolio/GitHubSection";
 import Footer from "@/components/portfolio/Footer";
 
-const sectionIds = ["home", "about", "skills", "projects", "resume", "experience", "certifications", "github", "contact"];
+const sectionIds = ["home", "about", "skills", "projects", "experience", "certifications", "github", "contact"];
 
 const Index = () => {
   const { dark, toggle } = useTheme();
@@ -53,8 +53,6 @@ const Index = () => {
       <SkillsSection />
       <div className="glow-line" />
       <ProjectsSection />
-      <div className="glow-line" />
-      <ResumeSection />
       <div className="glow-line" />
       <ExperienceSection />
       <div className="glow-line" />
