@@ -41,34 +41,36 @@ const ContactSection = () => {
       <div className="max-w-3xl mx-auto">
         <div className="mb-16">
           <p className="fade-up text-[13px] tracking-[0.2em] uppercase text-muted-foreground mb-3">Contact</p>
-          <h2 className="fade-up font-display text-4xl md:text-5xl font-semibold tracking-tight">
-            Get in touch
+          <h2 className="fade-up font-display text-4xl md:text-5xl font-bold tracking-tight">
+            Get in <span className="gradient-text">touch</span>
           </h2>
         </div>
 
         <div className="stagger-container grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
-          <div className="stagger-card glass-card-hover p-5 flex items-center gap-4">
-            <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
-              <Mail className="w-4 h-4 text-foreground" />
+          <div className="stagger-card glass-card-hover p-5 flex items-center gap-4 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500 opacity-60" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+              <Mail className="w-4 h-4 text-white" />
             </div>
             <div>
               <div className="text-[11px] text-muted-foreground uppercase tracking-wider">Email</div>
-              <div className="text-sm">vikassen472@gmail.com</div>
+              <div className="text-sm font-medium">vikassen472@gmail.com</div>
             </div>
           </div>
-          <div className="stagger-card glass-card-hover p-5 flex items-center gap-4">
-            <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
-              <MapPin className="w-4 h-4 text-foreground" />
+          <div className="stagger-card glass-card-hover p-5 flex items-center gap-4 relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-500 to-yellow-500 opacity-60" />
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-yellow-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+              <MapPin className="w-4 h-4 text-white" />
             </div>
             <div>
               <div className="text-[11px] text-muted-foreground uppercase tracking-wider">Location</div>
-              <div className="text-sm">Ujjain, India</div>
+              <div className="text-sm font-medium">Ujjain, India</div>
             </div>
           </div>
           <div className="stagger-card glass-card-hover p-5 flex items-center justify-center gap-3">
             {socials.map((s) => (
-              <a key={s.label} href={s.href} className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center hover:bg-foreground hover:text-background transition-colors duration-300" aria-label={s.label}>
-                <s.icon className="w-4 h-4" />
+              <a key={s.label} href={s.href} className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center hover:scale-110 transition-transform duration-300 shadow-lg" aria-label={s.label}>
+                <s.icon className="w-4 h-4 text-white" />
               </a>
             ))}
           </div>
@@ -76,8 +78,8 @@ const ContactSection = () => {
 
         <div className="fade-up glass-card p-8">
           {sent && (
-            <div className="mb-6 p-4 rounded-lg bg-muted text-foreground text-sm text-center">
-              Message sent successfully!
+            <div className="mb-6 p-4 rounded-xl gradient-bg text-white text-sm text-center font-medium">
+              ✨ Message sent successfully!
             </div>
           )}
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">

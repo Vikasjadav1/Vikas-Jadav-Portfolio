@@ -6,7 +6,6 @@ import HeroSection from "@/components/portfolio/HeroSection";
 import AboutSection from "@/components/portfolio/AboutSection";
 import SkillsSection from "@/components/portfolio/SkillsSection";
 import ProjectsSection from "@/components/portfolio/ProjectsSection";
-
 import ExperienceSection from "@/components/portfolio/ExperienceSection";
 import CertificationsSection from "@/components/portfolio/CertificationsSection";
 import ContactSection from "@/components/portfolio/ContactSection";
@@ -42,7 +41,11 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background transition-colors duration-500">
+    <div className="min-h-screen bg-background transition-colors duration-500 relative">
+      {/* Ambient background blobs */}
+      <div className="colorful-blob-1" />
+      <div className="colorful-blob-2" />
+
       <div className="scroll-progress-bar" style={{ transform: "scaleX(0)" }} />
 
       <Navbar dark={dark} toggleTheme={toggle} activeSection={activeSection} />

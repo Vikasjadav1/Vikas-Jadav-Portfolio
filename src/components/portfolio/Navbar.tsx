@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/hooks/useTheme";
 
-const navItems = ["Home", "About", "Skills", "Projects", "Resume", "Experience", "Certifications", "GitHub", "Contact"];
+const navItems = ["Home", "About", "Skills", "Projects", "Experience", "Certifications", "GitHub", "Contact"];
 
 interface NavbarProps {
   dark: boolean;
@@ -14,10 +14,10 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-border/50 bg-background/80">
+    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b border-border/50 bg-background/70">
       <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
-        <a href="#home" className="text-lg font-display font-semibold tracking-tight text-foreground">
-          Vikas Jadav
+        <a href="#home" className="text-lg font-display font-bold tracking-tight">
+          <span className="gradient-text">Vikas</span> <span className="text-foreground">Jadav</span>
         </a>
 
         <div className="hidden lg:flex items-center gap-8">
@@ -25,9 +25,9 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
-              className={`text-[13px] tracking-wide transition-colors duration-300 ${
+              className={`text-[13px] tracking-wide transition-all duration-300 ${
                 activeSection === item.toLowerCase()
-                  ? "text-foreground font-medium"
+                  ? "text-primary font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -46,7 +46,7 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md">
+        <div className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-xl">
           <div className="flex flex-col px-6 py-4 gap-1">
             {navItems.map((item) => (
               <a
@@ -54,7 +54,7 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
                 href={`#${item.toLowerCase()}`}
                 onClick={() => setOpen(false)}
                 className={`text-sm py-2.5 transition-colors ${
-                  activeSection === item.toLowerCase() ? "text-foreground font-medium" : "text-muted-foreground"
+                  activeSection === item.toLowerCase() ? "text-primary font-semibold" : "text-muted-foreground"
                 }`}
               >
                 {item}
