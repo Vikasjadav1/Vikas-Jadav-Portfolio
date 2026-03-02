@@ -42,27 +42,15 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background transition-colors duration-500 relative">
-      {/* Ambient background blobs */}
-      <div className="colorful-blob-1" />
-      <div className="colorful-blob-2" />
-
       <div className="scroll-progress-bar" style={{ transform: "scaleX(0)" }} />
-
       <Navbar dark={dark} toggleTheme={toggle} activeSection={activeSection} />
       <HeroSection />
-      <div className="glow-line" />
       <AboutSection />
-      <div className="glow-line" />
       <SkillsSection />
-      <div className="glow-line" />
       <ProjectsSection />
-      <div className="glow-line" />
       <ExperienceSection />
-      <div className="glow-line" />
       <CertificationsSection />
-      <div className="glow-line" />
       <GitHubSection />
-      <div className="glow-line" />
       <ContactSection />
       <Footer />
     </div>
