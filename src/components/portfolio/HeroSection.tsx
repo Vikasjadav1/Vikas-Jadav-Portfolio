@@ -57,7 +57,7 @@ const HeroSection = () => {
               View Projects
               <ArrowRight className="w-4 h-4" />
             </a>
-            <a href="#resume" className="btn-outline">
+            <a href="/resume/Vikas-Jadav-Resume.pdf" download="Vikas-Jadav-Resume.pdf" className="btn-outline">
               <FileDown className="w-4 h-4" />
               Download Resume
             </a>
@@ -75,12 +75,16 @@ const HeroSection = () => {
               <img
                 src={profileLight}
                 alt="Vikas Jadav"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover object-top dark:hidden"
               />
               {/* Dark mode image */}
               <img
                 src={profileDark}
                 alt="Vikas Jadav"
+                loading="eager"
+                decoding="async"
                 className="w-full h-full object-cover object-top hidden dark:block"
               />
             </div>
