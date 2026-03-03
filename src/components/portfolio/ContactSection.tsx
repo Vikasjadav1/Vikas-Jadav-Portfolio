@@ -37,54 +37,51 @@ const ContactSection = () => {
   };
 
   return (
-    <section id="contact" className="scroll-section section-padding relative">
+    <section id="contact" className="scroll-section section-padding relative overflow-hidden">
       <div className="max-w-3xl mx-auto">
-        <div className="mb-12">
-          <span className="fade-up tag-pill mb-4 inline-block">Contact</span>
-          <h2 className="fade-up font-display text-3xl md:text-4xl font-bold tracking-tight">
-            Get in <span className="gradient-text">touch</span>
+        <div className="mb-16">
+          <p className="fade-up text-[13px] tracking-[0.2em] uppercase text-muted-foreground mb-3">Contact</p>
+          <h2 className="fade-up font-display text-4xl md:text-5xl font-semibold tracking-tight">
+            Get in touch
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-          <div className="fade-up bento-card flex items-center gap-3">
-            <span className="text-xl">📧</span>
+        <div className="stagger-container grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+          <div className="stagger-card glass-card-hover p-5 flex items-center gap-4">
+            <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+              <Mail className="w-4 h-4 text-foreground" />
+            </div>
             <div>
               <div className="text-[11px] text-muted-foreground uppercase tracking-wider">Email</div>
-              <div className="text-sm font-medium">vikassen472@gmail.com</div>
+              <div className="text-sm">vikassen472@gmail.com</div>
             </div>
           </div>
-          <div className="fade-up bento-card flex items-center gap-3">
-            <span className="text-xl">📍</span>
+          <div className="stagger-card glass-card-hover p-5 flex items-center gap-4">
+            <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
+              <MapPin className="w-4 h-4 text-foreground" />
+            </div>
             <div>
               <div className="text-[11px] text-muted-foreground uppercase tracking-wider">Location</div>
-              <div className="text-sm font-medium">Ujjain, India</div>
+              <div className="text-sm">Ujjain, India</div>
             </div>
           </div>
-          <div className="fade-up bento-card flex items-center justify-center gap-3">
+          <div className="stagger-card glass-card-hover p-5 flex items-center justify-center gap-3">
             {socials.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-xl bg-muted flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-200"
-                aria-label={s.label}
-              >
+              <a key={s.label} href={s.href} className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center hover:bg-foreground hover:text-background transition-colors duration-300" aria-label={s.label}>
                 <s.icon className="w-4 h-4" />
               </a>
             ))}
           </div>
         </div>
 
-        <div className="fade-up bento-card">
+        <div className="fade-up glass-card p-8">
           {sent && (
-            <div className="mb-6 p-4 rounded-xl bg-accent/10 border border-accent/20 text-accent text-sm text-center font-medium">
-              ✨ Message sent successfully!
+            <div className="mb-6 p-4 rounded-lg bg-muted text-foreground text-sm text-center">
+              Message sent successfully!
             </div>
           )}
           <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
+            <div className="col-span-1">
               <input
                 type="text"
                 placeholder="Your Name"
@@ -94,7 +91,7 @@ const ContactSection = () => {
               />
               {errors.name && <p className="text-xs text-destructive mt-1">{errors.name}</p>}
             </div>
-            <div>
+            <div className="col-span-1">
               <input
                 type="email"
                 placeholder="Your Email"

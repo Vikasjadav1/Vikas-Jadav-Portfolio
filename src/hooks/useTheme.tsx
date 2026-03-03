@@ -12,9 +12,9 @@ export const useTheme = () => {
 export const ThemeToggle = ({ dark, toggle }: { dark: boolean; toggle: () => void }) => (
   <button
     onClick={toggle}
-    className="p-2 rounded-xl bg-primary/10 hover:bg-primary/20 transition-all duration-300 cursor-pointer"
+    className="p-2 rounded-lg bg-muted hover:bg-accent transition-colors duration-300 cursor-pointer"
     aria-label="Toggle theme"
   >
-    {dark ? <Sun className="w-4 h-4 text-primary" /> : <Moon className="w-4 h-4 text-primary" />}
+    {dark ? <Sun className="w-4 h-4 text-foreground" /> : <Moon className="w-4 h-4 text-foreground" />}
   </button>
 );

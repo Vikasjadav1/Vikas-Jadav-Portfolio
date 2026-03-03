@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { ThemeToggle } from "@/hooks/useTheme";
 
-const navItems = ["Home", "About", "Skills", "Projects", "Experience", "Certifications", "GitHub", "Contact"];
+const navItems = ["Home", "About", "Skills", "Projects", "Resume", "Experience", "Certifications", "GitHub", "Contact"];
 
 interface NavbarProps {
   dark: boolean;
@@ -14,29 +14,27 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">
-      <div className="backdrop-blur-xl bg-background/80 border border-border rounded-2xl px-6 py-3 flex items-center justify-between shadow-lg shadow-primary/5">
-        <a href="#home" className="text-lg font-display font-bold tracking-tight">
-          <span className="gradient-text">VJ</span>
+    <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b border-border/50 bg-background/80">
+      <div className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
+        <a href="#home" className="text-lg font-display font-semibold tracking-tight text-foreground">
+          Vikas Jadav
         </a>
 
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden lg:flex items-center gap-8">
           {navItems.map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
-              className={`px-3 py-1.5 rounded-lg text-[13px] transition-all duration-300 ${
+              className={`text-[13px] tracking-wide transition-colors duration-300 ${
                 activeSection === item.toLowerCase()
-                  ? "bg-primary text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  ? "text-foreground font-medium"
+                  : "text-muted-foreground hover:text-foreground"
               }`}
             >
               {item}
             </a>
           ))}
-          <div className="ml-2">
-            <ThemeToggle dark={dark} toggle={toggleTheme} />
-          </div>
+          <ThemeToggle dark={dark} toggle={toggleTheme} />
         </div>
 
         <div className="flex lg:hidden items-center gap-3">
@@ -48,17 +46,15 @@ const Navbar = ({ dark, toggleTheme, activeSection }: NavbarProps) => {
       </div>
 
       {open && (
-        <div className="mt-2 backdrop-blur-xl bg-background/95 border border-border rounded-2xl shadow-lg overflow-hidden lg:hidden">
-          <div className="flex flex-col p-3 gap-0.5">
+        <div className="lg:hidden border-t border-border/50 bg-background/95 backdrop-blur-md">
+          <div className="flex flex-col px-6 py-4 gap-1">
             {navItems.map((item) => (
               <a
                 key={item}
                 href={`#${item.toLowerCase()}`}
                 onClick={() => setOpen(false)}
-                className={`px-4 py-2.5 rounded-xl text-sm transition-colors ${
-                  activeSection === item.toLowerCase()
-                    ? "bg-primary text-primary-foreground font-semibold"
-                    : "text-muted-foreground hover:bg-muted"
+                className={`text-sm py-2.5 transition-colors ${
+                  activeSection === item.toLowerCase() ? "text-foreground font-medium" : "text-muted-foreground"
                 }`}
               >
                 {item}

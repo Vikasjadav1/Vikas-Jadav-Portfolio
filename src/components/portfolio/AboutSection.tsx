@@ -1,63 +1,78 @@
-import { GraduationCap, Award, Users, Code2, MapPin } from "lucide-react";
+import { Award, BookOpen, Code2, Lightbulb, MapPin, GraduationCap, Users, Zap } from "lucide-react";
 
 const highlights = [
-  { icon: GraduationCap, label: "B.Tech CS — MIT Ujjain", emoji: "🎓" },
-  { icon: Award, label: "Google Cloud Arcade Facilitator 2025", emoji: "☁️" },
-  { icon: Users, label: "Campus Ambassador — EDC IIT Delhi 2026", emoji: "🚀" },
-  { icon: Code2, label: "Full-Stack Web Development (MERN)", emoji: "💻" },
+  { icon: GraduationCap, label: "Education", text: "B.Tech CS — MIT Ujjain" },
+  { icon: Award, label: "Achievement", text: "Google Cloud Arcade Facilitator 2025" },
+  { icon: Users, label: "Leadership", text: "Campus Ambassador — EDC IIT Delhi 2026" },
+  { icon: Code2, label: "Focus", text: "Full-Stack Web Development (MERN)" },
 ];
 
 const stats = [
-  { value: "10+", label: "Projects" },
-  { value: "5+", label: "Certificates" },
+  { value: "10+", label: "Projects Built" },
+  { value: "5+", label: "Certifications" },
   { value: "2+", label: "Years Coding" },
   { value: "3+", label: "Hackathons" },
 ];
 
 const AboutSection = () => {
   return (
-    <section id="about" className="scroll-section section-padding relative">
+    <section id="about" className="scroll-section section-padding relative overflow-hidden">
+      <div className="floating-shape w-64 h-64 top-10 -right-20" />
       <div className="max-w-5xl mx-auto">
-        <div className="mb-12">
-          <span className="fade-up tag-pill mb-4 inline-block">About Me</span>
-          <h2 className="fade-up font-display text-3xl md:text-4xl font-bold tracking-tight">
-            Turning ideas into <span className="gradient-text">digital reality</span>
+        <div className="mb-16">
+          <p className="fade-up text-[13px] tracking-[0.2em] uppercase text-muted-foreground mb-3">About</p>
+          <h2 className="fade-up font-display text-4xl md:text-5xl font-semibold tracking-tight">
+            A bit about me
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-4 mb-8">
-          <div className="fade-up md:col-span-2 bento-card">
-            <p className="text-muted-foreground leading-[1.8] mb-4">
+        <div className="grid md:grid-cols-5 gap-16 items-start">
+          {/* Left — bio text (3 cols) */}
+          <div className="md:col-span-3 space-y-5">
+            <p className="fade-up text-muted-foreground leading-[1.8]">
               I'm a dedicated B.Tech Computer Science student at MIT Ujjain with a strong passion for building
               modern, scalable web applications. I love turning complex problems into simple, beautiful,
               and intuitive solutions.
             </p>
-            <p className="text-muted-foreground leading-[1.8] mb-4">
+            <p className="fade-up text-muted-foreground leading-[1.8]">
               My journey in tech is driven by curiosity — from crafting pixel-perfect UIs to building
-              robust backend systems with the MERN stack.
+              robust backend systems with the MERN stack. I believe in writing clean, maintainable code
+              that solves real-world problems.
             </p>
-            <div className="flex items-center gap-2 pt-2">
-              <MapPin className="w-3.5 h-3.5 text-primary" />
-              <span className="text-sm text-muted-foreground">Ujjain, Madhya Pradesh, India</span>
+            <p className="fade-up text-muted-foreground leading-[1.8]">
+              Beyond coding, I actively participate in hackathons, tech events, and mentorship programs
+              to stay ahead in the ever-evolving tech landscape.
+            </p>
+
+            {/* Location tag */}
+            <div className="fade-up flex items-center gap-2 pt-2">
+              <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
+              <span className="text-xs text-muted-foreground tracking-wide">Ujjain, Madhya Pradesh, India</span>
             </div>
           </div>
 
-          <div className="fade-up bento-card flex flex-col gap-3">
+          {/* Right — highlight cards (2 cols) */}
+          <div className="md:col-span-2 stagger-container flex flex-col gap-3">
             {highlights.map((h) => (
-              <div key={h.label} className="flex items-start gap-3">
-                <span className="text-lg">{h.emoji}</span>
-                <p className="text-sm text-foreground/80 leading-snug">{h.label}</p>
+              <div key={h.text} className="stagger-card glass-card-hover p-4 flex items-start gap-4">
+                <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <h.icon className="w-4 h-4 text-foreground" />
+                </div>
+                <div>
+                  <span className="text-[11px] uppercase tracking-widest text-muted-foreground">{h.label}</span>
+                  <p className="text-sm font-medium mt-0.5">{h.text}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {/* Stats row */}
+        <div className="fade-up grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-16 border-t border-border/50">
           {stats.map((s) => (
-            <div key={s.label} className="fade-up bento-card text-center py-6">
-              <p className="font-display text-3xl font-bold gradient-text">{s.value}</p>
-              <p className="text-xs text-muted-foreground mt-1 uppercase tracking-wider">{s.label}</p>
+            <div key={s.label} className="text-center">
+              <p className="font-display text-3xl md:text-4xl font-semibold tracking-tight">{s.value}</p>
+              <p className="text-xs text-muted-foreground mt-1 tracking-wide uppercase">{s.label}</p>
             </div>
           ))}
         </div>

@@ -22,62 +22,62 @@ const HeroSection = () => {
   }, []);
 
   return (
-    <section id="home" ref={ref} className="relative min-h-screen flex items-center justify-center section-padding pt-32 overflow-hidden">
-      {/* Subtle gradient orbs */}
-      <div className="absolute top-20 right-10 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-20 left-10 w-[300px] h-[300px] rounded-full bg-secondary/5 blur-[100px] pointer-events-none" />
+    <section id="home" ref={ref} className="relative min-h-screen flex items-center justify-center section-padding overflow-hidden">
+      <div className="floating-shape w-96 h-96 -top-32 -right-32" />
+      <div className="floating-shape w-64 h-64 bottom-20 -left-20" />
 
-      <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16">
+      <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 md:gap-20">
         {/* Text */}
         <div className="flex-1 text-center md:text-left">
-          <div className="hero-label inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-border bg-muted/50 mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-accent" />
-            </span>
-            <span className="text-xs tracking-wide font-medium text-muted-foreground">
-              Available for opportunities
-            </span>
-          </div>
-
-          <h1 className="hero-name font-display text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[1.08] tracking-tight mb-5">
-            Hi, I'm{" "}
-            <span className="gradient-text">Vikas</span>
-            <br />
-            <span className="text-foreground">Jadav</span>
+          <p className="hero-label text-[13px] tracking-[0.2em] uppercase text-muted-foreground mb-8">
+            Portfolio — 2026
+          </p>
+          <h1 className="hero-name font-display text-5xl md:text-7xl lg:text-8xl font-semibold leading-[1.05] tracking-tight mb-6">
+            Vikas Jadav
           </h1>
-
-          <p className="hero-tagline text-lg md:text-xl text-muted-foreground mb-4">
+          <p className="hero-tagline text-lg md:text-xl text-muted-foreground font-light mb-4">
             Software Engineer · Full-Stack Web Developer
           </p>
-
-          <p className="hero-desc text-base text-muted-foreground/80 max-w-lg leading-relaxed mb-8">
+          <p className="hero-desc text-base text-muted-foreground/80 max-w-xl leading-relaxed mb-10">
             Computer Science student skilled in web development, cloud computing, and collaborative
             problem-solving. Google Cloud Arcade Facilitator with experience mentoring 500+ students.
           </p>
 
-          <div className="hero-btns flex flex-wrap items-center gap-3 justify-center md:justify-start">
+          {/* Status indicator */}
+          <div className="hero-status flex items-center gap-2 mb-10 justify-center md:justify-start">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+            </span>
+            <span className="text-xs text-muted-foreground tracking-wide">Available for opportunities</span>
+          </div>
+
+          <div className="hero-btns flex flex-wrap items-center gap-4 justify-center md:justify-start">
             <a href="#projects" className="btn-primary">
               View Projects
               <ArrowRight className="w-4 h-4" />
             </a>
-            <a href="/resume/Vikas-Jadav-Resume.pdf" download className="btn-outline">
+            <a href="#resume" className="btn-outline">
               <FileDown className="w-4 h-4" />
-              Resume
+              Download Resume
             </a>
           </div>
         </div>
 
         {/* Photo */}
         <div className="hero-photo flex-shrink-0">
-          <div className="relative">
-            <div className="absolute -inset-1 rounded-3xl gradient-bg-multi opacity-20 blur-xl" />
-            <div className="relative w-52 h-52 md:w-64 md:h-64 lg:w-72 lg:h-72 rounded-3xl overflow-hidden border-2 border-border shadow-2xl bg-card">
+          <div className="relative group">
+            {/* Decorative ring */}
+            <div className="absolute -inset-2 rounded-full border border-border/40 group-hover:border-border/70 transition-colors duration-700" />
+            <div className="absolute -inset-4 rounded-full border border-border/20 group-hover:border-border/40 transition-colors duration-700" />
+            <div className="relative w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-border/50 shadow-2xl">
+              {/* Light mode image */}
               <img
                 src={profileLight}
                 alt="Vikas Jadav"
                 className="w-full h-full object-cover object-top dark:hidden"
               />
+              {/* Dark mode image */}
               <img
                 src={profileDark}
                 alt="Vikas Jadav"
@@ -88,7 +88,7 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground/40">
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 text-muted-foreground/50">
         <ArrowDown className="w-5 h-5 animate-bounce" />
       </div>
     </section>
