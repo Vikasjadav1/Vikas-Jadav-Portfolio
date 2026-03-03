@@ -33,7 +33,7 @@ const HeroSection = () => {
             Portfolio — 2026
           </p>
           <h1 className="hero-name font-display text-5xl md:text-7xl lg:text-8xl font-semibold leading-[1.05] tracking-tight mb-6">
-            Vikas Jadav
+            <span className="text-yellow-400">Vikas Jadav</span>
           </h1>
           <p className="hero-tagline text-lg md:text-xl text-muted-foreground font-light mb-4">
             Software Engineer · Full-Stack Web Developer
