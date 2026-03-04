@@ -52,11 +52,11 @@ const ProjectsSection = () => {
                 <img
                   src={project.preview}
                   alt={`${project.title} preview`}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700 ease-out"
                   loading="lazy"
                 />
               </div>
-              <h3 className="text-lg font-medium mb-2 group-hover:text-muted-foreground transition-colors duration-300">
+              <h3 className="text-lg font-medium mb-2 group-hover:translate-x-1 transition-transform duration-300">
                 {project.title}
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed mb-5 flex-1">
@@ -64,12 +64,12 @@ const ProjectsSection = () => {
               </p>
               <div className="flex flex-wrap gap-2 mb-6">
                 {project.tags.map((tag) => (
-                  <span key={tag} className="tag-pill">{tag}</span>
+                  <span key={tag} className="tag-pill group-hover:bg-foreground/10 transition-colors duration-300">{tag}</span>
                 ))}
               </div>
               <div className="flex items-center gap-3">
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline text-xs !px-4 !py-2">
-                  <Github className="w-3.5 h-3.5" /> Source
+                <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-outline text-xs !px-4 !py-2 group/btn">
+                  <Github className="w-3.5 h-3.5 group-hover/btn:rotate-12 transition-transform duration-300" /> Source
                 </a>
               </div>
             </div>

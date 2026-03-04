@@ -27,7 +27,6 @@ const AboutSection = () => {
         </div>
 
         <div className="grid md:grid-cols-5 gap-16 items-start">
-          {/* Left — bio text (3 cols) */}
           <div className="md:col-span-3 space-y-5">
             <p className="fade-up text-muted-foreground leading-[1.8]">
               I'm a dedicated B.Tech Computer Science student at MIT Ujjain with a strong passion for building
@@ -44,19 +43,17 @@ const AboutSection = () => {
               to stay ahead in the ever-evolving tech landscape.
             </p>
 
-            {/* Location tag */}
             <div className="fade-up flex items-center gap-2 pt-2">
               <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
               <span className="text-xs text-muted-foreground tracking-wide">Ujjain, Madhya Pradesh, India</span>
             </div>
           </div>
 
-          {/* Right — highlight cards (2 cols) */}
           <div className="md:col-span-2 stagger-container flex flex-col gap-3">
             {highlights.map((h) => (
-              <div key={h.text} className="stagger-card glass-card-hover p-4 flex items-start gap-4">
-                <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0 mt-0.5">
-                  <h.icon className="w-4 h-4 text-foreground" />
+              <div key={h.text} className="stagger-card glass-card-hover p-4 flex items-start gap-4 group">
+                <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-foreground group-hover:text-background transition-all duration-500 group-hover:rotate-6 group-hover:scale-110">
+                  <h.icon className="w-4 h-4 text-foreground group-hover:text-background" />
                 </div>
                 <div>
                   <span className="text-[11px] uppercase tracking-widest text-muted-foreground">{h.label}</span>
@@ -67,11 +64,16 @@ const AboutSection = () => {
           </div>
         </div>
 
-        {/* Stats row */}
+        {/* Stats row with counter animation */}
         <div className="fade-up grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-16 border-t border-border/50">
           {stats.map((s) => (
-            <div key={s.label} className="text-center">
-              <p className="font-display text-3xl md:text-4xl font-semibold tracking-tight">{s.value}</p>
+            <div key={s.label} className="text-center group">
+              <p
+                className="stat-counter font-display text-3xl md:text-4xl font-semibold tracking-tight group-hover:scale-110 transition-transform duration-300"
+                data-value={s.value}
+              >
+                0{s.value.replace(/[0-9]/g, "")}
+              </p>
               <p className="text-xs text-muted-foreground mt-1 tracking-wide uppercase">{s.label}</p>
             </div>
           ))}

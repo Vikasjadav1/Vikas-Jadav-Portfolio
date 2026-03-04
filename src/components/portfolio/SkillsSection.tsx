@@ -61,7 +61,7 @@ const SkillsSection = () => {
               className="stagger-card glass-card-hover p-6 group relative"
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
+                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center group-hover:bg-foreground group-hover:text-background transition-all duration-500 group-hover:rotate-6 group-hover:scale-110">
                   <cat.icon className="w-4 h-4" />
                 </div>
                 <h3 className="text-base font-medium tracking-tight">{cat.title}</h3>
@@ -78,8 +78,9 @@ const SkillsSection = () => {
                     </div>
                     <div className="h-[3px] w-full rounded-full bg-muted overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-foreground/70 group-hover:bg-foreground transition-colors duration-500"
-                        style={{ width: `${item.level}%` }}
+                        className="skill-bar-fill h-full rounded-full bg-foreground/70 group-hover:bg-foreground transition-colors duration-500"
+                        data-width={`${item.level}%`}
+                        style={{ width: 0 }}
                       />
                     </div>
                   </div>
