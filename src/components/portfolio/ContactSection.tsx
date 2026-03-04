@@ -9,7 +9,7 @@ const contactSchema = z.object({
 });
 
 const socials = [
-  { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/Vikas-Jadav" },
+  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/vikas-jadav-83605b318" },
   { icon: Github, label: "GitHub", href: "https://github.com/Vikasjadav1" },
   { icon: Instagram, label: "Instagram", href: "#" },
 ];
