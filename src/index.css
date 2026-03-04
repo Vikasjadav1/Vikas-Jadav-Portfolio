@@ -203,4 +203,25 @@
     background: hsl(var(--background));
     border-color: hsl(var(--foreground));
   }
+
+  /* Navbar scrolled state */
+  nav.nav-scrolled {
+    box-shadow: 0 4px 20px hsl(var(--glass-shadow));
+    border-color: hsl(var(--border));
+  }
+
+  /* Nav link hover underline */
+  .nav-link:hover span {
+    width: 100% !important;
+  }
+
+  /* Smooth section transitions */
+  .scroll-section {
+    will-change: transform, opacity;
+  }
+
+  /* Glow line transform origin */
+  .glow-line {
+    transform-origin: center;
+  }
 }
