@@ -25,6 +25,8 @@ const HeroSection = () => {
     <section id="home" ref={ref} className="relative min-h-screen flex items-center justify-center section-padding overflow-hidden">
       <div className="floating-shape w-96 h-96 -top-32 -right-32" />
       <div className="floating-shape w-64 h-64 bottom-20 -left-20" />
+      <div className="floating-orb w-[500px] h-[500px] top-1/4 left-1/3" />
+      <div className="dot-pattern w-64 h-64 bottom-20 right-10 opacity-30" />
 
       <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col-reverse md:flex-row items-center gap-12 md:gap-20">
         {/* Text */}
@@ -70,6 +72,7 @@ const HeroSection = () => {
             {/* Decorative ring */}
             <div className="absolute -inset-2 rounded-full border border-border/40 group-hover:border-border/70 transition-colors duration-700" />
             <div className="absolute -inset-4 rounded-full border border-border/20 group-hover:border-border/40 transition-colors duration-700" />
+            <div className="absolute -inset-6 rounded-full border border-border/10 group-hover:border-border/20 transition-colors duration-700" />
             <div className="relative w-56 h-56 md:w-72 md:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden border-2 border-border/50 shadow-2xl">
               {/* Light mode image */}
               <img

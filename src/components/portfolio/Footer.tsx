@@ -15,11 +15,13 @@ const footerLinks = [
 ];
 
 const Footer = () => (
-  <footer className="border-t border-border bg-card/50 backdrop-blur-sm">
-    <div className="max-w-5xl mx-auto px-6 py-16">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+  <footer className="relative border-t border-border bg-card/50 backdrop-blur-sm overflow-hidden">
+    <div className="floating-orb w-64 h-64 -top-20 right-1/4" />
+    
+    <div className="max-w-5xl mx-auto px-6 py-20 relative">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-14 mb-14">
         {/* Brand */}
-        <div className="space-y-4">
+        <div className="space-y-5">
           <a href="#home" className="text-xl font-display font-semibold tracking-tight text-foreground flex items-baseline gap-1 group">
             Vikas Jadav
             <span className="w-1.5 h-1.5 rounded-full bg-yellow-400 inline-block translate-y-0.5 group-hover:scale-150 transition-transform duration-300" />
@@ -30,9 +32,9 @@ const Footer = () => (
         </div>
 
         {/* Quick Links */}
-        <div className="space-y-4">
+        <div className="space-y-5">
           <h4 className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">Quick Links</h4>
-          <nav className="flex flex-col gap-2.5">
+          <nav className="flex flex-col gap-3">
             {footerLinks.map((link) => (
               <a
                 key={link.label}
@@ -47,7 +49,7 @@ const Footer = () => (
         </div>
 
         {/* Connect */}
-        <div className="space-y-4">
+        <div className="space-y-5">
           <h4 className="text-xs uppercase tracking-[0.2em] text-muted-foreground font-medium">Connect</h4>
           <div className="flex gap-3">
             {socials.map((s) => (
@@ -56,7 +58,7 @@ const Footer = () => (
                 href={s.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-300 hover:scale-110 hover:-translate-y-1"
+                className="w-11 h-11 rounded-xl bg-muted flex items-center justify-center hover:bg-foreground hover:text-background transition-all duration-300 hover:scale-110 hover:-translate-y-1"
                 aria-label={s.label}
               >
                 <s.icon className="w-4 h-4" />

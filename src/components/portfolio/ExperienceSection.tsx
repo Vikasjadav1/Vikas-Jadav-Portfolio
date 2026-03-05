@@ -1,4 +1,4 @@
-import { Briefcase } from "lucide-react";
+import { Briefcase, ArrowRight } from "lucide-react";
 
 const experiences = [
   {
@@ -26,38 +26,47 @@ const experiences = [
 const ExperienceSection = () => {
   return (
     <section id="experience" className="scroll-section section-padding relative overflow-hidden">
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-16">
+      <div className="floating-shape w-72 h-72 top-0 -right-20" />
+      <div className="floating-orb w-80 h-80 -bottom-32 left-1/4" />
+      <div className="dot-pattern w-48 h-48 bottom-20 right-10 opacity-30" />
+      <span className="section-number -top-8 right-0">04</span>
+
+      <div className="max-w-4xl mx-auto relative">
+        <div className="mb-20">
           <p className="fade-up text-[13px] tracking-[0.2em] uppercase text-muted-foreground mb-3">Experience</p>
-          <h2 className="fade-up font-display text-4xl md:text-5xl font-semibold tracking-tight">
+          <h2 className="fade-up font-display text-4xl md:text-6xl font-semibold tracking-tight">
             My journey
           </h2>
+          <div className="fade-up w-16 h-px bg-foreground/20 mt-6" />
         </div>
 
         <div className="relative">
           <div className="timeline-line hidden md:block" />
 
-          <div className="flex flex-col gap-14">
+          <div className="flex flex-col gap-16">
             {experiences.map((exp, i) => (
               <div key={exp.title} className="timeline-item relative">
                 <div className="timeline-dot hidden md:block" style={{ top: "24px" }} />
 
                 <div className={`md:w-[calc(50%-2rem)] ${i % 2 === 0 ? "md:mr-auto md:pr-8" : "md:ml-auto md:pl-8"}`}>
-                  <div className="glass-card-hover p-6">
-                    <div className="flex items-center gap-3 mb-3">
-                      <div className="w-9 h-9 rounded-lg bg-muted flex items-center justify-center flex-shrink-0">
-                        <Briefcase className="w-4 h-4 text-foreground" />
+                  <div className="glass-card-hover p-7 group relative overflow-hidden">
+                    {/* Hover gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-foreground/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                    
+                    <div className="flex items-center gap-3 mb-4 relative">
+                      <div className="w-10 h-10 rounded-xl bg-muted flex items-center justify-center flex-shrink-0 group-hover:bg-foreground group-hover:text-background transition-all duration-500">
+                        <Briefcase className="w-4 h-4" />
                       </div>
                       <div>
                         <h3 className="font-medium text-sm">{exp.title}</h3>
                         <p className="text-xs text-muted-foreground">{exp.company}</p>
                       </div>
                     </div>
-                    <span className="tag-pill text-[10px] mb-3 inline-block">{exp.duration}</span>
-                    <ul className="space-y-1.5 mt-2">
+                    <span className="tag-pill text-[10px] mb-4 inline-block">{exp.duration}</span>
+                    <ul className="space-y-2.5 mt-3 relative">
                       {exp.points.map((point, j) => (
-                        <li key={j} className="text-muted-foreground text-sm leading-relaxed flex gap-2">
-                          <span className="text-foreground/40 mt-1.5 flex-shrink-0">•</span>
+                        <li key={j} className="text-muted-foreground text-sm leading-relaxed flex gap-3">
+                          <ArrowRight className="w-3 h-3 text-foreground/30 mt-1.5 flex-shrink-0" />
                           {point}
                         </li>
                       ))}

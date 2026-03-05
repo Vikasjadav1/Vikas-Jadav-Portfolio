@@ -6,6 +6,20 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const useScrollAnimations = () => {
   useEffect(() => {
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+      anchor.addEventListener("click", (e) => {
+        e.preventDefault();
+        const id = (anchor as HTMLAnchorElement).getAttribute("href")?.slice(1);
+        if (id) {
+          const el = document.getElementById(id);
+          if (el) {
+            el.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }
+      });
+    });
+
     // Scroll progress bar
     gsap.to(".scroll-progress-bar", {
       scaleX: 1,
@@ -18,46 +32,66 @@ export const useScrollAnimations = () => {
       },
     });
 
-    // Alternating slide-in sections with fade + scale
+    // Sections: smooth parallax-style reveal
     const sections = gsap.utils.toArray<HTMLElement>(".scroll-section");
     sections.forEach((section, i) => {
-      const fromX = i % 2 === 0 ? -60 : 60;
+      const fromX = i % 2 === 0 ? -40 : 40;
       gsap.fromTo(
         section,
-        { x: fromX, opacity: 0, scale: 0.98 },
+        { x: fromX, opacity: 0, scale: 0.97 },
         {
           x: 0,
           opacity: 1,
           scale: 1,
-          duration: 1.2,
-          ease: "power2.out",
+          duration: 1.4,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: section,
-            start: "top 85%",
-            end: "top 40%",
+            start: "top 88%",
+            end: "top 35%",
             toggleActions: "play none none reverse",
           },
         }
       );
+
+      // Animate section numbers
+      const sectionNum = section.querySelector(".section-number");
+      if (sectionNum) {
+        gsap.fromTo(
+          sectionNum,
+          { x: i % 2 === 0 ? -80 : 80, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1.8,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: section,
+              start: "top 85%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+      }
     });
 
-    // Stagger cards with subtle motion
+    // Stagger cards
     const cardGroups = gsap.utils.toArray<HTMLElement>(".stagger-container");
     cardGroups.forEach((container) => {
       const cards = container.querySelectorAll(".stagger-card");
       gsap.fromTo(
         cards,
-        { y: 40, opacity: 0, scale: 0.95 },
+        { y: 50, opacity: 0, scale: 0.93 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.9,
+          duration: 0.8,
           ease: "power3.out",
-          stagger: 0.12,
+          stagger: 0.1,
           scrollTrigger: {
             trigger: container,
-            start: "top 82%",
+            start: "top 84%",
             toggleActions: "play none none reverse",
           },
         }
@@ -69,7 +103,7 @@ export const useScrollAnimations = () => {
     fadeEls.forEach((el) => {
       gsap.fromTo(
         el,
-        { y: 24, opacity: 0 },
+        { y: 28, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -77,7 +111,7 @@ export const useScrollAnimations = () => {
           ease: "power2.out",
           scrollTrigger: {
             trigger: el,
-            start: "top 88%",
+            start: "top 90%",
             toggleActions: "play none none reverse",
           },
         }
@@ -87,15 +121,16 @@ export const useScrollAnimations = () => {
     // Timeline items
     const timelineItems = gsap.utils.toArray<HTMLElement>(".timeline-item");
     timelineItems.forEach((item, i) => {
-      const fromX = i % 2 === 0 ? -40 : 40;
+      const fromX = i % 2 === 0 ? -50 : 50;
       gsap.fromTo(
         item,
-        { x: fromX, opacity: 0 },
+        { x: fromX, opacity: 0, scale: 0.95 },
         {
           x: 0,
           opacity: 1,
-          duration: 0.9,
-          ease: "power2.out",
+          scale: 1,
+          duration: 1,
+          ease: "power3.out",
           scrollTrigger: {
             trigger: item,
             start: "top 85%",
@@ -105,7 +140,7 @@ export const useScrollAnimations = () => {
       );
     });
 
-    // Skill bar fill animation
+    // Skill bar fill
     const skillBars = gsap.utils.toArray<HTMLElement>(".skill-bar-fill");
     skillBars.forEach((bar) => {
       const targetWidth = bar.getAttribute("data-width") || "0%";
@@ -114,18 +149,18 @@ export const useScrollAnimations = () => {
         { width: "0%" },
         {
           width: targetWidth,
-          duration: 1.2,
+          duration: 1.4,
           ease: "power2.out",
           scrollTrigger: {
             trigger: bar,
-            start: "top 90%",
+            start: "top 92%",
             toggleActions: "play none none reverse",
           },
         }
       );
     });
 
-    // Counter animation for stats
+    // Counter animation
     const counters = gsap.utils.toArray<HTMLElement>(".stat-counter");
     counters.forEach((counter) => {
       const target = counter.getAttribute("data-value") || "0";
@@ -135,7 +170,7 @@ export const useScrollAnimations = () => {
 
       gsap.to(obj, {
         val: numericValue,
-        duration: 1.5,
+        duration: 2,
         ease: "power2.out",
         scrollTrigger: {
           trigger: counter,
@@ -151,37 +186,49 @@ export const useScrollAnimations = () => {
       });
     });
 
-    // Navbar background on scroll
+    // Navbar scrolled state
     gsap.to("nav", {
       scrollTrigger: {
         trigger: document.body,
         start: "100px top",
         toggleActions: "play none none reverse",
-        onEnter: () => {
-          document.querySelector("nav")?.classList.add("nav-scrolled");
-        },
-        onLeaveBack: () => {
-          document.querySelector("nav")?.classList.remove("nav-scrolled");
-        },
+        onEnter: () => document.querySelector("nav")?.classList.add("nav-scrolled"),
+        onLeaveBack: () => document.querySelector("nav")?.classList.remove("nav-scrolled"),
       },
     });
 
     // Floating shapes parallax
-    const shapes = gsap.utils.toArray<HTMLElement>(".floating-shape");
+    const shapes = gsap.utils.toArray<HTMLElement>(".floating-shape, .floating-orb");
     shapes.forEach((shape) => {
       gsap.to(shape, {
-        y: -50,
+        y: -60,
         ease: "none",
         scrollTrigger: {
           trigger: shape.parentElement,
           start: "top bottom",
           end: "bottom top",
-          scrub: 1,
+          scrub: 1.5,
         },
       });
     });
 
-    // Glow lines shimmer on scroll
+    // Dot patterns subtle parallax
+    const dots = gsap.utils.toArray<HTMLElement>(".dot-pattern");
+    dots.forEach((dot) => {
+      gsap.to(dot, {
+        y: -30,
+        x: 10,
+        ease: "none",
+        scrollTrigger: {
+          trigger: dot.parentElement,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 2,
+        },
+      });
+    });
+
+    // Glow lines
     const glowLines = gsap.utils.toArray<HTMLElement>(".glow-line");
     glowLines.forEach((line) => {
       gsap.fromTo(
@@ -190,29 +237,29 @@ export const useScrollAnimations = () => {
         {
           opacity: 1,
           scaleX: 1,
-          duration: 1,
+          duration: 1.2,
           ease: "power2.inOut",
           scrollTrigger: {
             trigger: line,
-            start: "top 90%",
+            start: "top 92%",
             toggleActions: "play none none reverse",
           },
         }
       );
     });
 
-    // Footer reveal
+    // Footer
     gsap.fromTo(
       "footer",
-      { y: 40, opacity: 0 },
+      { y: 50, opacity: 0 },
       {
         y: 0,
         opacity: 1,
-        duration: 1,
-        ease: "power2.out",
+        duration: 1.2,
+        ease: "power3.out",
         scrollTrigger: {
           trigger: "footer",
-          start: "top 92%",
+          start: "top 94%",
           toggleActions: "play none none none",
         },
       }
