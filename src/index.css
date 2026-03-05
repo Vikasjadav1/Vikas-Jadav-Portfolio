@@ -39,6 +39,8 @@
     --glass-border: 0 0% 90% / 0.6;
     --glass-shadow: 0 0% 0% / 0.04;
 
+    --glow-color: 48 96% 53%;
+
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 0 0% 20%;
     --sidebar-primary: 0 0% 8%;
@@ -82,6 +84,8 @@
     --glass-border: 0 0% 16% / 0.6;
     --glass-shadow: 0 0% 0% / 0.2;
 
+    --glow-color: 48 96% 53%;
+
     --sidebar-background: 0 0% 6%;
     --sidebar-foreground: 0 0% 80%;
     --sidebar-primary: 0 0% 92%;
@@ -117,7 +121,7 @@
   }
 
   .glass-card {
-    @apply relative rounded-lg border backdrop-blur-md transition-all duration-500;
+    @apply relative rounded-xl border backdrop-blur-md transition-all duration-500;
     background: hsl(var(--glass-bg));
     border-color: hsl(var(--glass-border));
     box-shadow: 0 1px 3px hsl(var(--glass-shadow));
@@ -127,32 +131,35 @@
     @apply glass-card;
   }
   .glass-card-hover:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 24px hsl(var(--glass-shadow));
+    transform: translateY(-4px);
+    box-shadow: 
+      0 12px 32px hsl(var(--glass-shadow)),
+      0 0 0 1px hsl(var(--glass-border));
   }
 
   .section-padding {
-    @apply px-6 py-24 md:px-12 lg:px-24 xl:py-32;
+    @apply px-6 py-28 md:px-12 lg:px-24 xl:py-36;
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm transition-all duration-300;
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-medium text-sm transition-all duration-300;
     background: hsl(var(--primary));
     color: hsl(var(--primary-foreground));
   }
   .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px hsl(var(--primary) / 0.15);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px hsl(var(--primary) / 0.2);
   }
 
   .btn-outline {
-    @apply inline-flex items-center gap-2 px-6 py-3 rounded-lg font-medium text-sm border transition-all duration-300;
+    @apply inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-medium text-sm border transition-all duration-300;
     border-color: hsl(var(--border));
     color: hsl(var(--foreground));
   }
   .btn-outline:hover {
     background: hsl(var(--muted));
-    transform: translateY(-1px);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px hsl(var(--glass-shadow));
   }
 
   .tag-pill {
@@ -162,7 +169,7 @@
   }
 
   .input-field {
-    @apply w-full rounded-lg px-4 py-3 text-sm transition-all duration-300 border;
+    @apply w-full rounded-xl px-4 py-3 text-sm transition-all duration-300 border;
     background: hsl(var(--card));
     border-color: hsl(var(--border));
     color: hsl(var(--foreground));
@@ -173,29 +180,46 @@
   .input-field:focus {
     outline: none;
     border-color: hsl(var(--foreground));
-    box-shadow: 0 0 0 2px hsl(var(--foreground) / 0.06);
+    box-shadow: 0 0 0 3px hsl(var(--foreground) / 0.06);
   }
 
   .floating-shape {
     @apply absolute rounded-full pointer-events-none;
     background: hsl(var(--muted) / 0.5);
-    filter: blur(60px);
+    filter: blur(80px);
+  }
+
+  .floating-orb {
+    @apply absolute rounded-full pointer-events-none;
+    background: radial-gradient(circle, hsl(var(--glow-color) / 0.08), transparent 70%);
+    filter: blur(40px);
   }
 
   .scroll-progress-bar {
     @apply fixed top-0 left-0 h-[2px] z-[100];
-    background: hsl(var(--foreground));
+    background: linear-gradient(90deg, hsl(var(--foreground)), hsl(var(--glow-color)));
     transform-origin: left;
   }
 
   .glow-line {
-    @apply h-px w-full;
+    @apply h-px w-full relative overflow-hidden;
     background: linear-gradient(90deg, transparent, hsl(var(--border)), transparent);
+  }
+  .glow-line::after {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, hsl(var(--glow-color) / 0.3), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { transform: translateX(-100%); }
+    50% { transform: translateX(100%); }
   }
 
   .timeline-line {
     @apply absolute w-px h-full left-1/2 -translate-x-1/2;
-    background: hsl(var(--border));
+    background: linear-gradient(180deg, transparent, hsl(var(--border)), hsl(var(--border)), transparent);
   }
 
   .timeline-dot {
@@ -204,9 +228,30 @@
     border-color: hsl(var(--foreground));
   }
 
+  /* Decorative corner accent */
+  .corner-accent {
+    @apply absolute pointer-events-none opacity-20;
+  }
+  .corner-accent::before,
+  .corner-accent::after {
+    content: '';
+    @apply absolute;
+    background: hsl(var(--foreground));
+  }
+  .corner-accent-tl::before { @apply top-0 left-0 w-8 h-px; }
+  .corner-accent-tl::after  { @apply top-0 left-0 h-8 w-px; }
+  .corner-accent-br::before { @apply bottom-0 right-0 w-8 h-px; }
+  .corner-accent-br::after  { @apply bottom-0 right-0 h-8 w-px; }
+
+  /* Section number decoration */
+  .section-number {
+    @apply font-display text-[120px] md:text-[180px] font-bold leading-none absolute pointer-events-none select-none;
+    color: hsl(var(--foreground) / 0.03);
+  }
+
   /* Navbar scrolled state */
   nav.nav-scrolled {
-    box-shadow: 0 4px 20px hsl(var(--glass-shadow));
+    box-shadow: 0 4px 30px hsl(var(--glass-shadow));
     border-color: hsl(var(--border));
   }
 
@@ -220,8 +265,10 @@
     will-change: transform, opacity;
   }
 
-  /* Glow line transform origin */
-  .glow-line {
-    transform-origin: center;
+  /* Grid dot pattern */
+  .dot-pattern {
+    @apply absolute pointer-events-none;
+    background-image: radial-gradient(hsl(var(--foreground) / 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
 }

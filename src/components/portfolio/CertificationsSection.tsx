@@ -23,18 +23,27 @@ const certifications = [
 const CertificationsSection = () => {
   return (
     <section id="certifications" className="scroll-section section-padding relative overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        <div className="mb-16">
+      <div className="floating-shape w-80 h-80 -top-20 -left-20" />
+      <div className="floating-orb w-72 h-72 bottom-10 right-0" />
+      <div className="dot-pattern w-44 h-44 top-16 right-16 opacity-30" />
+      <span className="section-number -top-8 -left-4">05</span>
+
+      <div className="max-w-5xl mx-auto relative">
+        <div className="mb-20">
           <p className="fade-up text-[13px] tracking-[0.2em] uppercase text-muted-foreground mb-3">Certifications</p>
-          <h2 className="fade-up font-display text-4xl md:text-5xl font-semibold tracking-tight">
+          <h2 className="fade-up font-display text-4xl md:text-6xl font-semibold tracking-tight">
             Achievements
           </h2>
+          <div className="fade-up w-16 h-px bg-foreground/20 mt-6" />
         </div>
-        <div className="stagger-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="stagger-container grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {certifications.map((cert) => (
-            <div key={cert.title} className="stagger-card glass-card-hover p-5 group text-center flex flex-col items-center">
+            <div key={cert.title} className="stagger-card glass-card-hover p-6 group text-center flex flex-col items-center relative overflow-hidden">
+              {/* Hover gradient */}
+              <div className="absolute inset-0 bg-gradient-to-br from-foreground/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
               {cert.image ? (
-                <div className="w-16 h-16 rounded-lg overflow-hidden mb-4 border border-border">
+                <div className="w-16 h-16 rounded-xl overflow-hidden mb-5 border border-border group-hover:scale-110 transition-transform duration-500 relative">
                   <img
                     src={cert.image}
                     alt={cert.title}
@@ -42,20 +51,20 @@ const CertificationsSection = () => {
                   />
                 </div>
               ) : (
-                <div className="w-10 h-10 rounded-lg bg-muted flex items-center justify-center mb-4 group-hover:bg-foreground group-hover:text-background transition-colors duration-300">
-                  <Award className="w-4 h-4" />
+                <div className="w-12 h-12 rounded-xl bg-muted flex items-center justify-center mb-5 group-hover:bg-foreground group-hover:text-background transition-all duration-500 group-hover:rotate-6 group-hover:scale-110 relative">
+                  <Award className="w-5 h-5" />
                 </div>
               )}
-              <h3 className="font-medium text-sm mb-1">{cert.title}</h3>
-              <p className="text-xs text-muted-foreground mb-2">{cert.org}</p>
+              <h3 className="font-medium text-sm mb-1.5 relative">{cert.title}</h3>
+              <p className="text-xs text-muted-foreground mb-3 relative">{cert.org}</p>
               {cert.link && (
                 <a
                   href={cert.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors mt-1"
+                  className="inline-flex items-center gap-1.5 text-[11px] text-muted-foreground hover:text-foreground transition-colors mt-1 relative group/link"
                 >
-                  <ExternalLink className="w-3 h-3" /> View Certificate
+                  <ExternalLink className="w-3 h-3 group-hover/link:rotate-12 transition-transform duration-300" /> View Certificate
                 </a>
               )}
             </div>
